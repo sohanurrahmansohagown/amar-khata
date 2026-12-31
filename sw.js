@@ -1,5 +1,10 @@
-const V='khata-1.6-57aac26a',SHELL=['./','index.html','icon-180.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+const V='khata-1.7-31e4910f',SHELL=['./','index.html','icon-180.png'];
+const GAMES=['don-24.js','don-data-13.js','g2-8.js'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))
+ // the games are big: they come right after, so they open without internet too; if the line breaks, they come when first played
+ .then(()=>self.skipWaiting()))});
+const games=()=>caches.open(V).then(async c=>{for(const g of GAMES)if(!await c.match(g))await c.add(g).catch(()=>{})});
+self.addEventListener('message',e=>{if(e.data==='games')e.waitUntil(games())});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 const file=id=>new Promise((ok,no)=>{const r=indexedDB.open('khata',1);r.onerror=()=>no(r.error);r.onsuccess=()=>{const db=r.result,q=db.transaction('b').objectStore('b').get(id);q.onsuccess=()=>{ok(q.result);db.close()};q.onerror=()=>{no(q.error);db.close()}}});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
