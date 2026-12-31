@@ -26,6 +26,11 @@
 [data-gk]{background:#cfe6ff17;border-radius:20px;margin:4px 0 10px;font-size:15px}
 #gke{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.m.e{white-space:pre-wrap;overflow-wrap:anywhere}
 .gt2{grid-template-columns:1fr 1fr!important}#gkb .gt2 button{min-height:44px}
+
+.ucn{margin:10px 4px 14px;font-size:14px}#ucb input{width:100%;box-sizing:border-box;margin-top:8px}#ucb .er{color:#ffb4b4;min-height:22px;margin:8px 0}#ucb form .p{width:100%}
+#ucb .n2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}#ucb .n2>div{background:#cfe6ff14;border-radius:18px;padding:12px 16px}#ucb .n2 b{display:block;font:700 38px/1.15 'Anek Bangla'}#ucb small{color:#b9cdf2;font-size:14.5px}#ucb h3{font:600 17px 'Anek Bangla','Noto Sans Bengali';margin:16px 0 8px}
+#ucb .d7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:118px;align-items:end}#ucb .d7 div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13.5px;color:#b9cdf2;white-space:nowrap}#ucb .d7 i{width:100%;max-width:26px;border-radius:5px 5px 0 0;background:#3f8cff;margin:3px 0 5px}#ucb .d7 b{color:#fff;font-weight:600}
+#ucb .l{display:grid;grid-template-columns:104px 1fr 34px;gap:10px;align-items:center;margin:9px 0}#ucb .l u{height:10px;border-radius:5px;background:#cfe6ff1c;overflow:hidden}#ucb .l i{display:block;height:100%;background:#3f8cff;border-radius:5px}#ucb .l b{text-align:right}
 </style><style>body{padding-top:env(safe-area-inset-top)}html{overscroll-behavior-y:none}
 @media(min-width:760px){html body{padding-inline:12px}}
 </style><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="আমার খাতা"><meta name="theme-color" content="#020717"><script>/* keeps everything inside the browser (IndexedDB) and answers the same calls as the phone and PC apps */
@@ -259,7 +264,7 @@ function note2(){for(const e of document.querySelectorAll('[data-gk]'))e.textCon
 document.addEventListener('DOMContentLoaded',()=>{$k('gkq').onclick=()=>$k('gkx').close();note2();new MutationObserver(note2).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-gk],[data-go=ai]');if(b&&(b.matches('[data-gk]')||!used()))setTimeout(keyBox,b.matches('[data-gk]')?0:250)})});}
 /* ---- new versions: Firebase says which one is newest ---- */
-const VER='1.7',newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<4;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false},safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'');
+const VER='1.8',newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<4;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false},safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(u||'');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KL='khata-later',day0=()=>new Date().toDateString();
 async function look(){
@@ -275,6 +280,30 @@ async function look(){
 document.addEventListener('DOMContentLoaded',()=>{const d=$k('upx');$k('upq').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target.closest('[data-ul],.ga'))d.close()});d.addEventListener('close',()=>{if(d.dataset.v)localStorage.setItem(KL,d.dataset.v+'|'+day0())});
  setTimeout(look,4000);setInterval(look,21600000);
  N.onUpdate?.(v=>{const b=$k('upn');if(!b)return;const f=()=>{b.children[0].textContent=tt('নতুন ভার্সন নেমেছে','New version is ready');b.children[1].textContent=tt('চাপো, বা অ্যাপ বন্ধ করলেই বসে যাবে','Click, or it installs when you close the app')};f();b.hidden=false;b.onclick=()=>N.updateNow();new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})});
+/* ---- how many people use the app: once a day each app writes a random number of its own, the kind of device and the version. Nothing the person wrote. ---- */
+{const KD='khata-n',pad=n=>String(n).padStart(2,'0'),dn=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())};
+const kind=()=>N.update?'w':!N.web?'a':/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1?'i':'o';
+let busy=0;
+async function count(){
+ if(!FB||busy||document.visibilityState!=='visible')return;let s={};try{s=JSON.parse(localStorage.getItem(KD))||{}}catch(e){}
+ const t=dn();if(s.ok===t+VER)return;busy=1;
+ try{if(!/^[a-f0-9]{32}$/.test(s.id||''))s={id:rid(),f:t,h:''};s.h=[t,...s.h.split(',').filter(x=>x&&x!==t)].slice(0,7).join();localStorage.setItem(KD,JSON.stringify(s));
+  const r=await fetch(`${FB}/u/${s.id}.json?print=silent`,{method:'PUT',body:JSON.stringify({f:s.f,d:t,h:s.h,p:kind(),v:VER}),signal:AbortSignal.timeout(20000),cache:'no-store'});
+  if(r.ok){s.ok=t+VER;localStorage.setItem(KD,JSON.stringify(s))}}catch(e){}busy=0}
+// the page with the numbers: only the PIN kept in Firebase opens it, and Firebase itself checks it
+const bar=(l,m)=>l.filter(x=>x[1]).map(([n,v])=>`<div class="l"><span>${esc(n)}</span><u><i style="width:${v/m*100}%"></i></u><b>${num(v)}</b></div>`).join('');
+const askPin=e=>{$k('uct').textContent=tt('পিন দাও','Enter PIN');$k('ucb').innerHTML=`<form><p class="empty">${tt('এই পাতা শুধু অ্যাপের মালিকের জন্য।','This page is only for the owner of the app.')}</p><input type="password" autocomplete="off" maxlength="40" aria-label="${tt('পিন','PIN')}"><p class="er" role="alert">${e||''}</p><button class="p">${tt('খোলো','Open')}</button></form>`;if(!$k('ucx').open)$k('ucx').showModal();$k('ucb').querySelector('input').focus()};
+async function openU(e){e.preventDefault();const f=e.target,b=f.querySelector('button'),pin=f.querySelector('input').value.trim().replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
+ if(!/^[0-9A-Za-z]{8,40}$/.test(pin))return void(f.querySelector('.er').textContent=tt('পিন অন্তত ৮ ঘরের, শুধু সংখ্যা বা ইংরেজি অক্ষর।','The PIN has at least 8 numbers or English letters.'));
+ b.disabled=true;let a;try{const r=await fetch(`${FB}/u.json?orderBy=${encodeURIComponent('"$key"')}&endAt=${encodeURIComponent('"~'+pin+'"')}`,{cache:'no-store',signal:AbortSignal.timeout(30000)});if(r.status===401||r.status===403)return askPin(tt('পিন মেলেনি।','Wrong PIN.'));if(!r.ok)throw 0;a=Object.values(await r.json()||{})}catch(x){return askPin(tt('সংখ্যা আনা গেল না। ইন্টারনেট দেখে আবার চাপো।','Could not get the numbers. Check the internet and try again.'))}
+ a=a.filter(x=>x&&typeof x.h==='string');const D=[6,5,4,3,2,1,0].map(o=>{const k=dn(o),d=new Date();d.setDate(d.getDate()-o);return[o?d.toLocaleDateString(en()?'en':'bn-BD',{weekday:'short'}):tt('আজ','Today'),a.filter(x=>x.h.split(',').includes(k)).length]}),mx=Math.max(1,...D.map(x=>x[1])),by=k=>{const o={};for(const x of a)o[x[k]]=(o[x[k]]||0)+1;return o},P=by('p'),V=Object.entries(by('v')).sort((x,y)=>newer(x[0],y[0])?-1:1).slice(0,6),pp=en()?'people':'জন';
+ $k('uct').textContent=tt('কতজন ব্যবহার করছে','How many people use it');
+ $k('ucb').innerHTML=`<div class="n2"><div><small>${tt('আজ খুলেছে','Opened today')}</small><b>${num(D[6][1])}</b><small>${pp}</small></div><div><small>${tt('মোট','Total')}</small><b>${num(a.length)}</b><small>${pp}</small></div></div><h3>${tt('গত ৭ দিন','Last 7 days')}</h3><div class="d7">${D.map(([n,v])=>`<div><b>${num(v)}</b><i style="height:${v/mx*72}px"></i>${esc(n)}</div>`).join('')}</div>${a.length?`<h3>${tt('কোথায় চালায়','Where')}</h3>${bar([[tt('অ্যান্ড্রয়েড','Android'),P.a],[tt('উইন্ডোজ','Windows'),P.w],[tt('আইফোন','iPhone'),P.i],[tt('ওয়েব','Web'),P.o]],a.length)}<h3>${tt('কোন ভার্সন','Version')}</h3>${bar(V.map(([n,v])=>[num(n),v]),a.length)}`:''}<p class="empty">${tt('একজন দুই ডিভাইসে চালালে ২ জন গোনা হয়।','One person on two devices is counted as 2.')}</p>`}
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(count,7000);document.addEventListener('visibilitychange',()=>setTimeout(count,3000));setInterval(count,3600000);
+ const d=$k('ucx');$k('ucq').onclick=()=>d.close();d.addEventListener('close',()=>{$k('ucb').innerHTML=''});$k('ucb').addEventListener('submit',openU);
+ const dc=document.querySelector('[data-dev]'),p=document.createElement('p'),w=()=>{p.textContent=tt('কতজন অ্যাপ খোলে তা গোনা হয়। শুধু একটা এলোমেলো নম্বর, ডিভাইসের ধরন আর ভার্সন যায়। তোমার নাম বা লেখা যায় না।','The app counts how many people open it. Only a random number, the kind of device and the version are sent, never your name or what you write.')};p.className='empty ucn';w();(dc.closest('.dev')||dc).after(p);new MutationObserver(w).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // the owner's way in: open the picture on the card, then tap the picture five times
+ let on=0,n=0,t=0;dc.addEventListener('click',()=>{on=1;n=0});$k('iv').addEventListener('close',()=>{on=0});$k('iv').addEventListener('click',e=>{if(!on||!e.target.closest('#im img'))return;const z=Date.now();n=z-t<900?n+1:1;t=z;if(n>=5){n=0;$k('iv').close();askPin()}})})}
 }
 </script>
 <style>
@@ -492,6 +521,7 @@ img{display:block;object-fit:cover;background:var(--soft);font-size:13px}.pic{fl
 <dialog id="knx" aria-labelledby="knt"><div class="h"><h2 id="knt"></h2><button type="button" id="knq" class="xb" aria-label="বন্ধ করো"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="knb2"></div></dialog>
 <dialog id="gkx" aria-labelledby="gkt"><div class="h"><h2 id="gkt"></h2><button type="button" id="gkq" class="xb" aria-label="বন্ধ করো"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gkb"></div></dialog>
 <dialog id="upx" aria-labelledby="upt"><div class="h"><h2 id="upt"></h2><button type="button" id="upq" class="xb" aria-label="বন্ধ করো"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="upb2"></div></dialog>
+<dialog id="ucx" aria-labelledby="uct"><div class="h"><h2 id="uct"></h2><button type="button" id="ucq" class="xb" aria-label="বন্ধ করো"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="ucb"></div></dialog>
 <dialog id="iv" aria-labelledby="it"><div class="h"><h2 id="it"></h2><button id="ix" class="xb" aria-label="বন্ধ করো"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="im"></div></dialog>
 <dialog id="pv" aria-labelledby="pt"><div class="h"><h2 id="pt"></h2><button id="px" class="xb" aria-label="বন্ধ করো"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><p id="ps" role="status" style="margin:0"></p><div id="pw"><canvas id="pc"></canvas></div><div class="b"><button id="pp" aria-label="আগের পাতা">‹</button><span id="pn"></span><button id="pq" aria-label="পরের পাতা">›</button><button id="pz">বড় করো</button><button id="pd" class="p">ডাউনলোড</button></div></dialog>
 <style>
