@@ -1,4 +1,4 @@
-const V='khata-2.0-bb7fa509',SHELL=['./','index.html','icon-180.png'];
+const V='khata-2.1-fe4c2857',SHELL=['./','index.html','icon-180.png'];
 const GAMES=['don-25.js','don-data-13.js','g2-8.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))
  // the games are big: they come right after, so they open without internet too; if the line breaks, they come when first played
